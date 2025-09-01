@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>History Map</title>
+
+  <!-- ✅ Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- ✅ Leaflet.TimeDimension CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-timedimension@1.1.0/dist/leaflet.timedimension.control.min.css" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    #map {
+      height: 100vh;
+      width: 100vw;
+    }
+  </style>
+</head>
+<body>
+  <!-- Map container -->
+  <div id="map"></div>
+
+  <!-- ✅ Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- ✅ Leaflet.TimeDimension JS -->
+  <script src="https://cdn.jsdelivr.net/npm/leaflet-timedimension@1.1.0/dist/leaflet.timedimension.min.js"></script>
+
+  <!-- ✅ Your battles dataset -->
+  <script src="battles.js"></script>
+
+  <script>
+    // Create the map with time support
+    const map = L.map('map', {
+      center: [50, 10], // Center on Europe
+      zoom: 4,
+      timeDimension: true,
+      timeDimensionControl: true
+    });
+
+    // ✅ OpenHistoricalMap tiles (http to bypass SSL issue)
+    L.tileLayer('http://tile.openhistoricalmap.org/ohm/{z}/{x}/{y}.png', {
+      attribution: '© OpenHistoricalMap contributors',
+      maxZoom: 20
+    }).addTo(map);
+
+    // Example marker: Battle of Waterloo
+    L.marker([50.680, 4.421]).addTo(map)
+      .bindPopup("<b>Battle of Waterloo</b><br>1815<br><a href='https://en.wikipedia.org/wiki/Battle_of_Waterloo' target='_blank'>Learn more</a>");
+
+    // ✅ Optional: Add battles from battles.js
+    // Uncomment this block when ready to show all battles
+    /*
+    battles.forEach(battle => {
+      L.marker([battle.lat, battle.lng]).addTo(map)
+        .bindPopup(`
+          <strong>${battle.name}</strong><br>
+          Date: ${battle.start}<br>
+          <a href="${battle.article}" target="_blank">Learn more</a>
+        `);
+    });
+    */
+  </script>
+</body>
+</html>
